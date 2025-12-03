@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ocean Pink — Curiosidades</title>
+  <meta name="description" content="Explorando criaturas incríveis com estilo mágico e rosa!"/>
+  <link rel="stylesheet" href="style.css">
+
+    <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+
+  <!-- Fonte moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Fundo principal (IMAGEM AQUI) -->
+  <img id="bg-ocean" src="static/20251119_1401_Vista da Praia_simple_compose_01kaegzhkdfxtsfbx77hgnxewj.png" alt="Fundo oceano">
+
+  <!-- Container das bolhas -->
+  <div class="bubbles"></div>
+
+  <header>
+      <h1>🌊 Ocean Pink</h1>
+      <p class="subtitle">Beleza mágica do fundo do mar</p>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Bem-vindo(a) às profundezas encantadas</h2>
+      <p>
+        Explore curiosidades sobre criaturas incríveis em um oceano rosa mágico.
+        Aqui você pode descobrir fatos, visualizar imagens e interagir com efeitos visuais.
+      </p>
+
+      <div class="buttons">
+        <button class="btn-primary">✨ Explorar curiosidades</button>
+        <button class="btn-secondary">📥 Baixar página</button>
+      </div>
+    </section>
+
+    <!-- Exemplo de cards -->
+    <section class="cards">
+      <article class="card">
+        <img src="static/20251112_1401_Mosasaurus Realista_simple_compose_01k9wg3b2gfdfs5brz5e8zk8qe.png" alt="">
+        <h3>Mosasaurus</h3>
+        <p>Reptil marinho gigante, rei dos mares durante o período Cretáceo.</p>
+      </article>
+
+      <article class="card">
+        <img src="static/20251112_1402_Megalodon Realista_simple_compose_01k9wg8seaesebqzmg42rj06kc.png" alt="">
+        <h3>Megalodon</h3>
+        <p>O maior tubarão que já existiu, dentes gigantes e força devastadora.</p>
+      </article>
+    </section>
+  </main>
+  
+<!-- Botões flutuantes (chatbot e reconhecimento) -->
+<div class="floating-buttons">
+    <button class="float-btn" id="btnAbrirChatbot">
+        💬 Chat-Bot
+    </button>
+
+    <button class="float-btn" id="abrirIA">
+        🤖 IA de Reconhecimento
+    </button>
+</div>
+
+  <footer>
+    <p>Feito com 💗 e glitter</p>
+  </footer>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+    <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
+</html>
